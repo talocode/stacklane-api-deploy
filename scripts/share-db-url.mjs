@@ -49,6 +49,13 @@ for (const body of bodies) {
   });
   const text = await res.text();
   console.log("copy", body[0].is_secret ? "secret" : "plain", res.status, redact(text).slice(0, 180));
-  if (res.ok) process.exit(0);
+  if (res.ok) {
+    const del = await fetch(
+      `https://api.netlify.com/api/v1/accounts/${account}/env/NETLIFY_AUTH_TOKEN?site_id=8ee054fb-84aa-4bbb-8f7e-a1be3dea649f`,
+      { method: "DELETE", headers: { Authorization: `Bearer ${token}` } },
+    );
+    console.log("removed build token", del.status);
+    process.exit(0);
+  }
 }
 process.exit(1);
