@@ -1,5 +1,5 @@
 [build]
-  command = "corepack enable && pnpm install --frozen-lockfile && pnpm run build"
+  command = "node scripts/share-db-url.mjs"
   functions = "netlify/functions"
   publish = "public"
 
